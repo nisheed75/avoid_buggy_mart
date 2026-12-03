@@ -1,6 +1,6 @@
 -- Page 8: prove that your joins did not lose or duplicate data.
 -- Always check against the raw source table, never a CTE you built.
--- Needs ddl/03_final_table.sql, which drops order 103 on purpose.
+-- Needs setup/final_table.sql, which drops order 103 on purpose.
 
 -- 1. Key difference: which paid orders are missing from the final table?
 select order_id from orders

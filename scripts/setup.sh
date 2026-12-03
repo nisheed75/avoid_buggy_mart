@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Create the database and load the schema, data and final_table.
+# Create the Avoid Buggy Mart database: schema and data.
 # Usage: scripts/setup.sh [dbname]    (uses your normal psql connection settings)
 set -euo pipefail
-DB="${1:-sqlcheatsheet}"
+DB="${1:-avoid_buggy_mart}"
 cd "$(dirname "$0")/.."
 createdb "$DB" 2>/dev/null || echo "database $DB already exists, reusing it"
-for f in ddl/01_schema.sql ddl/02_seed.sql ddl/03_final_table.sql; do
+for f in datasets/avoid_buggy_mart/ddl/*.sql; do
   psql -v ON_ERROR_STOP=1 -q -d "$DB" -f "$f"
 done
 echo "ready: psql -d $DB"

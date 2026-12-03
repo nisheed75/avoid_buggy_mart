@@ -1,5 +1,5 @@
 -- Page 9: on big tables, run the same controls on summaries first.
--- Needs ddl/03_final_table.sql.
+-- Needs setup/final_table.sql.
 
 -- 1. Compare per day, not in total.
 with s as (select order_date d, count(*) n, sum(amount) amt

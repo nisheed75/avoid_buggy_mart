@@ -1,4 +1,4 @@
--- The example data: 5 customers, 5 orders, 6 tickets.
+-- Avoid Buggy Mart data: 5 customers, 5 orders, 6 tickets.
 -- Tom has no orders or tickets. Ines has tickets only. Lena has a refunded order.
 insert into customers values
   (1, 'Maya', '2026-01-31'),

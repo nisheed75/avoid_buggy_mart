@@ -1,4 +1,4 @@
-=== queries/page02_grain.sql
+=== lessons/01-grain-joins-dates-controls/queries/page02_grain.sql
  customer_id | n_orders 
 -------------+----------
            1 |        2
@@ -6,7 +6,7 @@
            2 |        1
 (3 rows)
 
-=== queries/page03_left_join_where.sql
+=== lessons/01-grain-joins-dates-controls/queries/page03_left_join_where.sql
  customers_kept 
 ----------------
               5
@@ -22,7 +22,7 @@
               3
 (1 row)
 
-=== queries/page04_nulls.sql
+=== lessons/01-grain-joins-dates-controls/queries/page04_nulls.sql
  full_name | count_star | count_col 
 -----------+------------+-----------
  Maya      |          2 |         2
@@ -50,7 +50,7 @@
  Ines      | {NULL}    | {}
 (5 rows)
 
-=== queries/page05_fan_out.sql
+=== lessons/01-grain-joins-dates-controls/queries/page05_fan_out.sql
  paid  | n_tickets 
 -------+-----------
  90.00 |         6
@@ -75,7 +75,7 @@
  Ines      |        0 |     0 |         2
 (5 rows)
 
-=== queries/page06_dates_and_window_ends.sql
+=== lessons/01-grain-joins-dates-controls/queries/page06_dates_and_window_ends.sql
  date_minus_date | timestamp_minus_timestamp | jan31_plus_1_month  | trunc_returns_timestamptz | trunc_cast_to_date | reversed_sign 
 -----------------+---------------------------+---------------------+---------------------------+--------------------+---------------
                9 | 9 days 06:00:00           | 2026-02-28 00:00:00 | 2026-03-01 00:00:00+00    | 2026-03-01         |            -9
@@ -96,7 +96,7 @@
                     5
 (1 row)
 
-=== queries/page07_intervals.sql
+=== lessons/01-grain-joins-dates-controls/queries/page07_intervals.sql
  full_name 
 -----------
  Lena
@@ -109,7 +109,7 @@
  Maya
 (1 row)
 
-=== queries/page08_controls.sql
+=== lessons/01-grain-joins-dates-controls/queries/page08_controls.sql
  order_id 
 ----------
       103
@@ -124,7 +124,7 @@
 ----------+-------
 (0 rows)
 
-=== queries/page09_controls_at_scale.sql
+=== lessons/01-grain-joins-dates-controls/queries/page09_controls_at_scale.sql
      d      | n |  amt  | n | amt 
 ------------+---+-------+---+-----
  2026-03-03 | 1 | 40.00 |   |    
