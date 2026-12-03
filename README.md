@@ -8,7 +8,7 @@ Built for people starting in data engineering. It starts small and will grow: mo
 
 ## Install PostgreSQL
 
-You need PostgreSQL 16 running locally, with `psql`, `createdb` and a database user who can create databases. Pick your system below, then check the install.
+You need PostgreSQL 16 running locally, with `psql`, `createdb` and a database user who can create databases. Pick your system below, then check the install. For other systems or more detail, see the official [PostgreSQL download and install guide](https://www.postgresql.org/download/).
 
 **macOS (Homebrew)**
 
