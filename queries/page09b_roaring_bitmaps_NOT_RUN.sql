@@ -1,0 +1,17 @@
+-- Page 9, card 2: keys as a 64-bit Roaring bitmap.
+-- NOT RUN: this needs the pg_roaringbitmap extension, which was not installed when
+-- the sheet was checked. The rb64_ function names come from the extension's docs.
+-- Treat this as a sketch and test it on your own server before relying on it.
+--
+-- create extension roaringbitmap;
+-- create table src_keys as
+--   select order_date d, rb64_build_agg(order_id::bigint) keys
+--   from orders where status = 'paid' group by 1;
+-- create table fin_keys as
+--   select order_date d, rb64_build_agg(order_id::bigint) keys
+--   from final_table group by 1;
+--
+-- select d, rb64_to_array(rb64_andnot(s.keys, f.keys)) lost
+-- from src_keys s join fin_keys f using (d)
+-- where s.keys <> f.keys;
+-- expected: 2026-03-03 | {103}
