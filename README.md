@@ -6,6 +6,44 @@ Avoid Buggy Mart is a small invented shop. Its customers buy things and open sup
 
 Built for people starting in data engineering. It starts small and will grow: more tables, more data, harder problems.
 
+## Install PostgreSQL
+
+You need PostgreSQL 16 running locally, with `psql`, `createdb` and a database user who can create databases. Pick your system below, then check the install.
+
+**macOS (Homebrew)**
+
+```bash
+brew install postgresql@16
+brew services start postgresql@16
+echo 'export PATH="$(brew --prefix postgresql@16)/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Homebrew creates a database user with your login name, so nothing else is needed.
+
+**Ubuntu or Debian**
+
+```bash
+sudo apt update
+sudo apt install postgresql-16
+sudo -u postgres createuser --superuser "$USER"
+```
+
+If `postgresql-16` isn't found, your release ships an older version. Add the official PostgreSQL apt repository first ([instructions](https://www.postgresql.org/download/linux/ubuntu/)), then rerun the install.
+
+**Windows**
+
+The scripts are bash, so use WSL: install Ubuntu from the Microsoft Store, open it, and follow the Ubuntu steps above.
+
+**Check it works**
+
+```bash
+psql --version
+psql -d postgres -c 'select version();'
+```
+
+Both should mention PostgreSQL 16. If the second one fails with a connection error, the server isn't running. If it fails with "role does not exist", the database user step was missed.
+
 ## Start here
 
 ```bash
@@ -15,7 +53,7 @@ scripts/setup.sh
 scripts/run_lesson.sh lessons/01-grain-joins-dates-controls
 ```
 
-You need PostgreSQL 16 and `psql` on your path. If your server needs a host, port or user, set the usual `PGHOST`, `PGPORT` and `PGUSER` variables first.
+This needs PostgreSQL installed first (see above). If your server needs a host, port or user, set the usual `PGHOST`, `PGPORT` and `PGUSER` variables first.
 
 ## What is in the repo
 
